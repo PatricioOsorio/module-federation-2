@@ -1,0 +1,7 @@
+dist
+node_modules
+bun.lock
+@mf-types
+.agents
+.claude
+.husky/_

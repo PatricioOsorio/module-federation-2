@@ -38,7 +38,7 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 - **Under the Hood**: Prevención automática de code smells en monorepo: ESLint flat config con `typescript-eslint` (`strictTypeChecked` / zero `any`, promesas sin manejar, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`), Prettier determinista (`eslint-config-prettier`), Git Hooks con `husky` + `lint-staged` en `pre-commit` y `commitlint` para Conventional Commits en `commit-msg`.
 - **Hands-on Challenge**: Configurar ESLint estricto en la raíz del workspace (cubriendo `apps/*` y `packages/*`), Prettier y hooks `pre-commit` + `commit-msg` con Husky para bloquear código sin formato, `any` implícitos/explícitos, hooks mal usados o mensajes fuera de Conventional Commits.
 - **DoD**: `bun run lint` y `bun run format:check` pasan; intentar un commit con `any`, promesa flotante, formato roto o mensaje inválido es rechazado por Husky.
-- **Estado**: ⏳ Pendiente
+- **Estado**: 🔄 En progreso
 
 ### 0.3 Mental Model: `originjs` 1.3.5 vs Module Federation 2.0
 
