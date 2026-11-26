@@ -9,6 +9,10 @@ Este archivo centraliza el perfil del desarrollador, sus objetivos y el progreso
 - **Experiencia Frontend**: React 18/19 + TypeScript estricto, arquitectura limpia, inyección de dependencias y patrones de diseño.
 - **Experiencia previa en Microfrontends**: `originjs/vite-plugin-federation` `1.3.5` (sin actualizar por cambios de comportamiento en compartición de estilos entre MFEs).
 - **Experiencia Backend / Tooling**: NestJS, TypeScript estricto, configuración modular y pipelines de calidad.
+- **Dominio del Lab (`Catalog Shell`)**:
+  - `apps/host-shell`: Chrome, Auth/Sesión mock, contador de carrito en header y Home (`/`).
+  - `apps/remote-catalog`: `./FeaturedWidget` (embebido en Home) y `./CatalogApp` (`/catalog`, `/catalog/:id`, emite `add-to-cart`).
+  - `packages/contracts`: SSOT de tipos de sesión, producto y eventos Host <-> Remote.
 - **Objetivo principal en este repo**: Dominar **Module Federation 2.0** (`@module-federation/enhanced`, `@module-federation/runtime`, plugins de bundler, `DTS`, `Bridge`, observabilidad) y desarrollar **criterio arquitectónico propio** para decidir cómo y cuándo usar (o no usar) MFEs en producción.
 
 ---
@@ -32,9 +36,20 @@ Este archivo centraliza el perfil del desarrollador, sus objetivos y el progreso
 
 Solo fechas y aprendizajes por tema. El estado (`⏳` / `🔄` / `✅`) vive únicamente en [ROADMAP.md](./ROADMAP.md).
 
-| Fase | Tema (ID) | Fecha de Inicio | Fecha de Cierre | Notas / Aprendizajes Clave |
-| :--- | :-------: | :-------------: | :-------------: | :------------------------- |
-| —    |     —     |        —        |        —        | Pendiente definir temario  |
+| Fase  | Tema (ID) | Fecha de Inicio | Fecha de Cierre | Notas / Aprendizajes Clave |
+| :---- | :-------: | :-------------: | :-------------: | :------------------------- |
+| **0** |    0.1    |        —        |        —        | —                          |
+| **0** |    0.2    |        —        |        —        | —                          |
+| **0** |    0.3    |        —        |        —        | —                          |
+| **1** |    1.1    |        —        |        —        | —                          |
+| **1** |    1.2    |        —        |        —        | —                          |
+| **2** |    2.1    |        —        |        —        | —                          |
+| **3** |    3.1    |        —        |        —        | —                          |
+| **3** |    3.2    |        —        |        —        | —                          |
+| **4** |    4.1    |        —        |        —        | —                          |
+| **4** |    4.2    |        —        |        —        | —                          |
+| **5** |    5.1    |        —        |        —        | —                          |
+| **6** |    6.1    |        —        |        —        | —                          |
 
 ---
 
