@@ -1,0 +1,10 @@
+{
+  "name": "module-federation-2-lab",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {}
+}
