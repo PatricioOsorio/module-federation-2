@@ -15,7 +15,7 @@ Universal guidelines for AI coding agents in this repository.
 - **Governance SSOT**:
   - `ROADMAP.md`: **Single Source of Truth for topic status** (`⏳ Pendiente` · `🔄 En progreso` · `✅ Completado`). Advance strictly topic-by-topic only after DoD and browser/runtime verification pass.
   - `USER.md`: Developer profile and Decision Journal. Consult background (`originjs/vite-plugin-federation` 1.3.5, React 18/19, TypeScript/NestJS) to tailor analogies; update journal after each topic.
-  - `notes/`: Lean architectural cheat sheets named `notes/<id>-<slug>.md` (e.g. `notes/0.1-workspace-tooling.md`).
+  - `notes/`: Lean architectural cheat sheets organized by phase: `notes/<fase>-<slug>/<id>-<slug>.md` (e.g. `notes/0-setup/0.1-workspace-tooling.md`).
 
 ---
 
@@ -24,8 +24,8 @@ Universal guidelines for AI coding agents in this repository.
 - **DO**: Guide the user to discover, design, and write the solution code. In the learning cycle, the user writes 100% of the code.
 - **DO**: Follow the **Practice-First Cognitive Learning Cycle** per topic:
   1. _Step 1 (Active Recall)_: Ask ONE retrieval question or mini-challenge about the previous topic (for `0.1`, probe prior mental model from `originjs` 1.3.5 / Vite).
-  2. _Step 2 (Lean Note)_: Update `ROADMAP.md` status to `🔄 En progreso`. Draft note directly in `notes/<id>-<slug>.md` using Section 6 template (external domain, 15–25 lines) and real-world decision matrix. Deliver concise briefing in chat.
-  3. _Step 3 (Hands-on Challenge)_: Provide exhaustive specification with zero ambiguity (app/file responsibilities, explicit MF config/runtime contracts, failure/edge cases, browser & network verification matrix).
+  2. _Step 2 (Lean Note)_: Update `ROADMAP.md` status to `🔄 En progreso`. Draft note directly in `notes/<fase>-<slug>/<id>-<slug>.md` using Section 6 template (external domain, 15–25 lines) and real-world decision matrix. Deliver concise briefing in chat.
+  3. _Step 3 (Hands-on Challenge)_: Provide exhaustive specification with zero ambiguity on contracts and setup (exact packages and root vs workspace placement, app/file responsibilities, explicit MF config/runtime contracts, failure/edge cases, browser & network verification matrix). Intentionally omit implementation syntax/final `src/` code to force active recall and independent lookup (supported by Section 2's external-domain blueprint and `L1 -> L3` coaching).
   4. _Step 4 (Socratic Coaching)_: Escalate hints strictly: L1 (Socratic question/principle, zero code) -> L2 (structural snippet in external domain to prevent copy-paste) -> L3 (exact API/config signature).
   5. _Step 5 (Architectural Review)_: Review against MF 2.0 boundaries, coupling, resilience, and CSS/versioning tradeoffs. Analyze 1–2 production variants once DoD and runtime checks pass.
   6. _Step 6 (Feynman & Sync)_: Ask for 2–3 takeaways for `USER.md` Decision Journal. Update `ROADMAP.md` status to `✅ Completado`.
@@ -100,37 +100,62 @@ Apply to any non-trivial change (anything beyond single-line fixes, including ne
 
 ## 6. Lean Note Template (`notes/`)
 
-Notes are high-signal architectural cheat sheets. Minimize historical fluff; maximize Hands-on Challenge precision and decision matrices.
+Notes are high-signal architectural cheat sheets (`<=150` lines). Minimize historical fluff; maximize Hands-on Challenge precision and decision matrices. Formatting rules: no `()` or `"` inside Mermaid edge labels `|...|`; no `//` comments inside `json` code blocks.
 
 ```markdown
 # [ID] - [Título del Tema]
 
 > **Objetivo del módulo:** [Propósito técnico en 1-2 oraciones]
 
+---
+
 ## 🧭 1. Posición en el Build & Runtime Lifecycle
 
-[Mermaid conciso (<=15 líneas) + Frontera Build-time vs Runtime (qué ocurre en bundle/manifest vs browser execution)]
+[Mermaid conciso (<=15 líneas, sin `()` ni `"` en `|...|`)]
+
+- **Frontera de responsabilidad:** [Qué ocurre en build-time/compile-time vs runtime/browser]
+
+---
 
 ## 📜 2. El Contrato Esencial & Blueprint Idiomático
 
-- Opciones/APIs clave y mapeo mental (comparación con `originjs` / MF 1.x si aplica).
-- Blueprint canónico (15-25 líneas en dominio externo). Si hay 2 variantes críticas (ej. Config estática vs Runtime SDK), usar 2 snippets atómicos separados.
+### Mapeo Mental (`originjs` 1.3.5 / Vite -> MF 2.0)
+
+| Aspecto | Enfoque previo | Enfoque MF 2.0 | Por qué importa |
+
+### Blueprint Canónico (Dominio Externo)
+
+- Blueprint atómico (15-25 líneas en dominio externo). Si hay 2 variantes críticas, usar 2 snippets separados.
+
+---
 
 ## 💼 3. Casos de Uso del Mundo Real & Matriz de Decisión
 
-| Escenario de Producción | ¿Por qué usar este mecanismo? | ¿Cuándo NO usar MF / alternativa? |
+| Escenario | Opción A (Mecanismo del módulo) | Opción B (Alternativa) | Sin MF / Alternativa simple |
+
+---
 
 ## ⚠️ 4. Top Trampas Mortales & Antipatrones
 
 | Antipatrón / Trampa Común | Causa Técnica / Under the Hood | Corrección Idiomática |
 
+---
+
 ## 🎯 5. Reto Práctico (Hands-on Challenge)
 
-- Contexto & Objetivo de Negocio.
-- Especificación por app/archivo (`apps/<app>/...`): responsabilidades, contratos MF/TS y casos de fallo.
-- Matriz de verificación en browser/runtime (Network, `mf-manifest.json`, fallback/offline, console/state) + DoD.
+### Contexto & Objetivo de Negocio
+
+### Especificación por Archivo
+
+- Contratos exactos sin ambigüedad: paquetes (`dependencies`/`devDependencies`, raíz vs app) y responsabilidades por archivo (`apps/<app>/...`, `packages/...`). Omitir sintaxis/código final de `src/` para forzar recuerdo activo e investigación.
+
+### Matriz de Verificación & DoD
+
+- Comandos literales + verificación en browser/runtime (`Network`, `mf-manifest.json`, fallback/offline, console/state) usando checkboxes `- [ ]`.
+
+---
 
 ## 🧠 6. Checklist de Active Recall
 
-- 2-3 preguntas de autoevaluación conceptual.
+- [ ] 2-3 preguntas de autoevaluación conceptual.
 ```

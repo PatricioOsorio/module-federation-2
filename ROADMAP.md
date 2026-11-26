@@ -31,7 +31,7 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 - **Under the Hood**: Anatomía de un monorepo multi-app con Bun workspaces (`apps/host-shell`, `apps/remote-catalog`); herencia desde `tsconfig.base.json` y por qué tener scripts separados de `dev` y `build` + `preview` en puertos independientes (HMR oculta bugs de `base`/`publicPath`, chunks asíncronos y CORS).
 - **Hands-on Challenge**: Crear `apps/host-shell` y `apps/remote-catalog` con Vite + React 19 + TypeScript estricto (`strict: true`), configurar puertos distintos y scripts raíz en `package.json` (`dev`, `build`, `preview`, `typecheck`) para levantar y previsualizar ambos builds.
 - **DoD**: Ambas apps compilan sin errores (`bun run typecheck && bun run build`) y arrancan en puertos independientes tanto en `dev` como en `preview`.
-- **Estado**: ⏳ Pendiente
+- **Estado**: ✅ Completado
 
 ### 0.2 Code Quality Tooling: ESLint, Prettier, Husky & Commitlint
 
@@ -130,7 +130,7 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 ### 6.1 Decisión Arquitectónica: Cuándo NO Usar MF 2.0
 
 - **Under the Hood**: Costo operativo real de MF 2.0 (cache busting de `mf-manifest.json`, CORS, versionado de contratos, debugging distribuido, waterfall de red) frente a workspace packages, monolito modular o iframes.
-- **Hands-on Challenge**: Elaborar un ADR (`notes/adr-cuando-no-usar-mf2.md`) evaluando el propio lab (`host-shell`, `remote-catalog`, `packages/contracts`): qué partes justifican MF 2.0 en producción y cuáles deberían ser un package estándar.
+- **Hands-on Challenge**: Elaborar un ADR (`notes/6-production-judgment/6.1-adr-cuando-no-usar-mf2.md`) evaluando el propio lab (`host-shell`, `remote-catalog`, `packages/contracts`): qué partes justifican MF 2.0 en producción y cuáles deberían ser un package estándar.
 - **DoD**: ADR revisado con criterios medibles (independencia de deploy, ownership de equipos, costo de latencia y versionado).
 - **Estado**: ⏳ Pendiente
 

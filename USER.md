@@ -38,7 +38,7 @@ Solo fechas y aprendizajes por tema. El estado (`⏳` / `🔄` / `✅`) vive ún
 
 | Fase  | Tema (ID) | Fecha de Inicio | Fecha de Cierre | Notas / Aprendizajes Clave |
 | :---- | :-------: | :-------------: | :-------------: | :------------------------- |
-| **0** |    0.1    |        —        |        —        | —                          |
+| **0** |    0.1    |   2026-11-26    |   2026-11-26    | Monorepo Bun (`apps/*`), `tsconfig.base.json` + `noEmit`, `strictPort: true`, `dev` vs `preview` |
 | **0** |    0.2    |        —        |        —        | —                          |
 | **0** |    0.3    |        —        |        —        | —                          |
 | **1** |    1.1    |        —        |        —        | —                          |
@@ -55,4 +55,8 @@ Solo fechas y aprendizajes por tema. El estado (`⏳` / `🔄` / `✅`) vive ún
 
 ## 📝 Diario de Decisiones Técnicas & Aprendizajes
 
-_(Se actualiza al cierre de cada tema tras el paso Feynman & Sync.)_
+### 0.1 — Workspace Multi-App & Tooling Base (2026-11-26)
+
+- **Separación de tooling**: `esbuild` en `vite dev` solo transpila para HMR rápido; `tsc --noEmit` es obligatorio como carril separado, y `"noEmit": true` por app evita emitir `.js` al heredar `tsconfig.base.json`.
+- **Determinismo de puertos y paridad**: `strictPort: true` evita saltos silenciosos de puerto que romperían las URLs de `remotes`; `vite preview` valida el bundle real de Rollup (`dist/`, chunks, `base`, CORS) que `dev` oculta.
+- **Higiene de Bun workspaces**: `typescript` y el `bun.lock` único viven en la raíz; nunca dejar `package.json`, `bun.lock` ni `node_modules` sueltos dentro de `apps/` porque contaminan el glob `apps/*`.
