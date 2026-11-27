@@ -56,14 +56,14 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 - **Under the Hood**: Configuración oficial con `createModuleFederationConfig` (`name`, `filename`, `manifest: true`, `exposes`, `remotes`), estructura de `mf-manifest.json` (metadata de chunks, assets, remotes, shared), e inspección de `window.__FEDERATION__` en el browser.
 - **Hands-on Challenge**: Exponer `./FeaturedWidget` desde `remote-catalog` con `manifest: true` y consumirlo de forma estática en el Home de `host-shell` apuntando al `mf-manifest.json`.
 - **DoD**: `host-shell` renderiza el componente remoto; Network muestra la petición de `mf-manifest.json` + chunks remotos, y `window.__FEDERATION__` refleja el registro del remote.
-- **Estado**: ⏳ Pendiente
+- **Estado**: ✅ Completado
 
 ### 1.2 Dev vs Build/Preview Parity & CORS
 
 - **Under the Hood**: Diferencias críticas entre `vite dev` (ESM transformado on-the-fly) y `vite build` + `vite preview` (bundles reales, `base` / `publicPath`, chunk splitting y headers CORS entre orígenes distintos).
 - **Hands-on Challenge**: Servir `remote-catalog` desde build estático (`preview` en puerto dedicado) consumido por `host-shell`, diagnosticar y resolver problemas reales de `base` URL y CORS.
 - **DoD**: El flujo completo funciona en modo `preview` (no solo en `dev`) sin errores 404 de assets ni bloqueos CORS en consola/Network.
-- **Estado**: ⏳ Pendiente
+- **Estado**: 🔄 En progreso
 
 ---
 
