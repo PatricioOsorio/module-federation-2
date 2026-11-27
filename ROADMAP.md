@@ -14,7 +14,7 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 
 ## 🗺️ Mapa de Fases (Núcleo Indispensable)
 
-- [ ] **Fase 0: Setup del Workspace & Mental Model (MF 2.0 vs `originjs`)**
+- [x] **Fase 0: Setup del Workspace & Mental Model (MF 2.0 vs `originjs`)**
 - [ ] **Fase 1: Federación Estática & Anatomía de Runtime**
 - [ ] **Fase 2: Shared Dependencies & Ciclo de Vida React 19**
 - [ ] **Fase 3: Contratos, Routing & Estado entre Equipos**
@@ -38,14 +38,14 @@ Cada tema abajo se procesa con el **Practice-First Cognitive Learning Cycle** de
 - **Under the Hood**: Prevención automática de code smells en monorepo: ESLint flat config con `typescript-eslint` (`strictTypeChecked` / zero `any`, promesas sin manejar, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`), Prettier determinista (`eslint-config-prettier`), Git Hooks con `husky` + `lint-staged` en `pre-commit` y `commitlint` para Conventional Commits en `commit-msg`.
 - **Hands-on Challenge**: Configurar ESLint estricto en la raíz del workspace (cubriendo `apps/*` y `packages/*`), Prettier y hooks `pre-commit` + `commit-msg` con Husky para bloquear código sin formato, `any` implícitos/explícitos, hooks mal usados o mensajes fuera de Conventional Commits.
 - **DoD**: `bun run lint` y `bun run format:check` pasan; intentar un commit con `any`, promesa flotante, formato roto o mensaje inválido es rechazado por Husky.
-- **Estado**: 🔄 En progreso
+- **Estado**: ✅ Completado
 
 ### 0.3 Mental Model: `originjs` 1.3.5 vs Module Federation 2.0
 
 - **Under the Hood**: Diferencia estructural entre `originjs/vite-plugin-federation` 1.3.5 (generación build-time acoplada a Rollup) y MF 2.0 (`@module-federation/vite` + `@module-federation/runtime`): qué contiene `mf-manifest.json` vs `remoteEntry.js`, y por qué existe el `async boundary` (`main.tsx` -> `import('./bootstrap')`) para negociación asíncrona de `shared`.
 - **Hands-on Challenge**: Introducir el `async boundary` (`src/main.tsx` -> `src/bootstrap.tsx`) en `host-shell` y `remote-catalog`, inspeccionando el orden de ejecución antes y después de la negociación de runtime.
 - **DoD**: Ambas apps montan vía `bootstrap.tsx` y se verifica en DevTools Sources/Network el orden de carga del entry respecto al chunk principal.
-- **Estado**: ⏳ Pendiente
+- **Estado**: ✅ Completado
 
 ---
 

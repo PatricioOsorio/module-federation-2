@@ -30,26 +30,26 @@ Este archivo centraliza el perfil del desarrollador, sus objetivos y el progreso
 ### Estado Actual
 
 - **Status por tema**: ver [ROADMAP.md](./ROADMAP.md) — fuente única de verdad del progreso.
-- **Última Actualización**: 2026-11-26
+- **Última Actualización**: 2026-11-27
 
 ### Registro de Progreso
 
 Solo fechas y aprendizajes por tema. El estado (`⏳` / `🔄` / `✅`) vive únicamente en [ROADMAP.md](./ROADMAP.md).
 
-| Fase  | Tema (ID) | Fecha de Inicio | Fecha de Cierre | Notas / Aprendizajes Clave                                                                       |
-| :---- | :-------: | :-------------: | :-------------: | :----------------------------------------------------------------------------------------------- |
-| **0** |    0.1    |   2026-11-26    |   2026-11-26    | Monorepo Bun (`apps/*`), `tsconfig.base.json` + `noEmit`, `strictPort: true`, `dev` vs `preview` |
-| **0** |    0.2    |   2026-11-26    |        —        | —                                                                                                |
-| **0** |    0.3    |        —        |        —        | —                                                                                                |
-| **1** |    1.1    |        —        |        —        | —                                                                                                |
-| **1** |    1.2    |        —        |        —        | —                                                                                                |
-| **2** |    2.1    |        —        |        —        | —                                                                                                |
-| **3** |    3.1    |        —        |        —        | —                                                                                                |
-| **3** |    3.2    |        —        |        —        | —                                                                                                |
-| **4** |    4.1    |        —        |        —        | —                                                                                                |
-| **4** |    4.2    |        —        |        —        | —                                                                                                |
-| **5** |    5.1    |        —        |        —        | —                                                                                                |
-| **6** |    6.1    |        —        |        —        | —                                                                                                |
+| Fase  | Tema (ID) | Fecha de Inicio | Fecha de Cierre | Notas / Aprendizajes Clave                                                                             |
+| :---- | :-------: | :-------------: | :-------------: | :----------------------------------------------------------------------------------------------------- |
+| **0** |    0.1    |   2026-11-26    |   2026-11-26    | Monorepo Bun (`apps/*`), `tsconfig.base.json` + `noEmit`, `strictPort: true`, `dev` vs `preview`       |
+| **0** |    0.2    |   2026-11-26    |   2026-11-27    | Flat config raíz, `projectService: true`, `eslint-config-prettier` al final, Husky + `commitlint`      |
+| **0** |    0.3    |   2026-11-27    |   2026-11-27    | `async boundary` (`main.tsx` -> `bootstrap.tsx`), split Rollup, `mf-manifest.json` vs `remoteEntry.js` |
+| **1** |    1.1    |        —        |        —        | —                                                                                                      |
+| **1** |    1.2    |        —        |        —        | —                                                                                                      |
+| **2** |    2.1    |        —        |        —        | —                                                                                                      |
+| **3** |    3.1    |        —        |        —        | —                                                                                                      |
+| **3** |    3.2    |        —        |        —        | —                                                                                                      |
+| **4** |    4.1    |        —        |        —        | —                                                                                                      |
+| **4** |    4.2    |        —        |        —        | —                                                                                                      |
+| **5** |    5.1    |        —        |        —        | —                                                                                                      |
+| **6** |    6.1    |        —        |        —        | —                                                                                                      |
 
 ---
 
@@ -60,3 +60,16 @@ Solo fechas y aprendizajes por tema. El estado (`⏳` / `🔄` / `✅`) vive ún
 - **Separación de tooling**: `esbuild` en `vite dev` solo transpila para HMR rápido; `tsc --noEmit` es obligatorio como carril separado, y `"noEmit": true` por app evita emitir `.js` al heredar `tsconfig.base.json`.
 - **Determinismo de puertos y paridad**: `strictPort: true` evita saltos silenciosos de puerto que romperían las URLs de `remotes`; `vite preview` valida el bundle real de Rollup (`dist/`, chunks, `base`, CORS) que `dev` oculta.
 - **Higiene de Bun workspaces**: `typescript` y el `bun.lock` único viven en la raíz; nunca dejar `package.json`, `bun.lock` ni `node_modules` sueltos dentro de `apps/` porque contaminan el glob `apps/*`.
+
+### 0.2 — Code Quality Tooling: ESLint, Prettier, Husky & Commitlint (2026-11-27)
+
+- **Descubrimiento automático de tipos (`projectService: true`)**: Compartir la config viene de tener un `eslint.config.mjs` único en raíz; `projectService: true` evita listar rutas manuales de `tsconfig.json` porque resuelve el `tsconfig` más cercano por cada archivo `.ts`/`.tsx` del monorepo.
+- **Seguridad en asincronía (`no-floating-promises`)**: `tsc --noEmit` permite llamar una función `async` sin consumir su `Promise`; ESLint atrapa promesas sin `await`, `.catch` ni `void` que producirían _unhandled rejections_ silenciosos.
+- **Precedencia en Flat Config (`eslint-config-prettier`)**: En Flat Config el último elemento gana; `eslint-config-prettier` solo desactiva reglas de formato, por eso va al final para que presets posteriores no las reactiven.
+- **Hooks rápidos y deterministas**: `lint-staged` en `pre-commit` y `commitlint` en `commit-msg` frenan errores de formato, tipos y commits inválidos antes de llegar al historial.
+
+### 0.3 — Mental Model: `originjs` 1.3.5 vs Module Federation 2.0 (2026-11-27)
+
+- **Separación de artefactos en MF 2.0**: `mf-manifest.json` expone metadata declarativa (`publicPath`, `exposes`, `shared`, `@mf-types`); `remoteEntry.js` es el contenedor JS ejecutable (no contiene toda la app, sino el mapa y runtime de entrada hacia los chunks expuestos).
+- **Por qué existe el `async boundary`**: Los `import` estáticos en ESM se evalúan antes de ejecutar el cuerpo del módulo; diferir `react` y `<App />` detrás de `import('./bootstrap')` permite negociar `shared` en runtime antes de evaluar dependencias.
+- **Control de errores en frontera**: `import('./bootstrap')` devuelve una `Promise`; `tsc` y el browser permiten omitir `.catch`, pero `@typescript-eslint/no-floating-promises` lo bloquea en `eslint`.
